@@ -1,0 +1,92 @@
+import java.util.Scanner;
+
+public class NumberChecker {
+
+    public static int countDigits(int number) {
+        number = Math.abs(number);
+
+        if (number == 0) return 1;
+
+        int count = 0;
+        while (number > 0) {
+            number /= 10;
+            count++;
+        }
+        return count;
+    }
+    public static int[] getDigitsArray(int number) {
+        number = Math.abs(number);
+        int size = countDigits(number);
+        int[] digits = new int[size];
+
+        for (int i = size - 1; i >= 0; i--) {
+            digits[i] = number % 10;
+            number /= 10;
+        }
+
+        return digits;
+    }
+    public static int[] reverseArray(int[] digits) {
+        int[] reversed = new int[digits.length];
+
+        for (int i = 0; i < digits.length; i++) {
+            reversed[i] = digits[digits.length - 1 - i];
+        }
+
+        return reversed;
+    }
+    public static boolean areArraysEqual(int[] arr1, int[] arr2) {
+        if (arr1.length != arr2.length)
+            return false;
+
+        for (int i = 0; i < arr1.length; i++) {
+            if (arr1[i] != arr2[i])
+                return false;
+        }
+        return true;
+    }
+    public static boolean isPalindrome(int[] digits) {
+        int[] reversed = reverseArray(digits);
+        return areArraysEqual(digits, reversed);
+    }
+    public static boolean isDuckNumber(int[] digits) {
+
+        if (digits[0] == 0)  
+            return false;
+
+        for (int digit : digits) {
+            if (digit == 0)
+                return true;
+        }
+        return false;
+    }
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int number = sc.nextInt();
+
+        int count = countDigits(number);
+        int[] digits = getDigitsArray(number);
+        int[] reversed = reverseArray(digits);
+
+        System.out.println("\nCount of digits: " + count);
+
+        System.out.print("Digits array: ");
+        for (int digit : digits) {
+            System.out.print(digit + " ");
+        }
+
+        System.out.print("\nReversed array: ");
+        for (int digit : reversed) {
+            System.out.print(digit + " ");
+        }
+
+        System.out.println("\nArrays equal: " + areArraysEqual(digits, reversed));
+        System.out.println("Is Palindrome: " + isPalindrome(digits));
+        System.out.println("Is Duck Number: " + isDuckNumber(digits));
+
+        sc.close();
+    }
+}

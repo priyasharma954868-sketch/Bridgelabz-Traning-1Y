@@ -1,4 +1,4 @@
 package com.GLA.Threads;
 
-public class Test {
+public class MyThreads {
 }
